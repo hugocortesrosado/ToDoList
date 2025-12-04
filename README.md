@@ -47,18 +47,23 @@ Permite a los usuarios registrarse, iniciar sesión y administrar sus propias ta
 ### Tabla `users`
 | Campo      | Tipo        | Descripción                  |
 |------------|-------------|------------------------------|
-| id         | INT (PK)    | Auto-increment               |
-| email      | VARCHAR     | Único                        |
+| ID         | INT (PK)    | Auto-increment               |
+| Nombre     | VARCHAR     | Not Null Único               |
+| email      | VARCHAR     | Not Null Único               |
 | password   | VARCHAR     | Contraseña encriptada        |
 
 ### Tabla `tasks`
 | Campo        | Tipo        | Descripción                 |
 |--------------|-------------|-----------------------------|
-| id           | INT (PK)    | Auto-increment              |
-| title        | VARCHAR     | Título de la tarea          |
-| description  | TEXT        | Descripción                 |
+| ID           | INT (PK)    | Auto-increment              |
+| Título       | VARCHAR     | Título de la tarea          |
+| Descripción  | TEXT        | Descripción                 |
 | user_id      | INT (FK)    | Usuario propietario         |
+FOREIGN KEY (UserID) REFERENCES Users(ID) ON DELETE CASCADE
 
+CREATE USER IF NOT EXISTS 'admin'@'%' IDENTIFIED BY 'admin123';
+GRANT ALL ON ToDoListDB.* TO 'admin'@'%';
+Flush PRIVILEGES;
 ---
 
 ## 🧠 Modelo (Task.php)
