@@ -28,6 +28,9 @@ Permite a los usuarios registrarse, iniciar sesión y administrar sus propias ta
         Task.php
         User.php
     /view
+        create_task.php
+        delete_task.php
+        edit_task.php
         login.php
         registrer.php
         task_form.php
